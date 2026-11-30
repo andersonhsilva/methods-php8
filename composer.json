@@ -1,16 +1,25 @@
 {
     "name": "andersonhsilva/methods-php8",
-    "description": "Métodos PHP para uso diário",
-    "version": "3.2.2",
+    "description": "Métodos PHP para uso diário: formatação de valores, máscaras, datas, validação de CPF/CNPJ (inclusive CNPJ alfanumérico) e e-mail, cores, miniaturas e valores por extenso.",
     "type": "library",
     "license": "MIT",
+    "keywords": ["php", "laravel", "cpf", "cnpj", "cnpj-alfanumerico", "mascara", "moeda", "por-extenso"],
+    "homepage": "https://github.com/andersonhsilva/methods-php8",
     "autoload": {
         "psr-4": {
             "Andersonhsilva\\MethodsPhp\\": "src/"
         }
     },
     "require": {
-        "php": "^8.2"
+        "php": "^8.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6 || ^10.5 || ^11.3"
+    },
+    "suggest": {
+        "ext-mbstring": "Iniciais de avatar com acentuação correta (getInitialsForAvatar)",
+        "ext-intl": "Data por extenso via IntlDateFormatter (getFullDateInBrazilianFormat tem alternativa sem intl)",
+        "ext-gd": "Necessária para image_thumbnail"
     },
     "authors": [
         {
@@ -19,10 +28,11 @@
         }
     ],
     "scripts": {
-        "test": "./vendor/bin/phpunit --testdox tests"
+        "test": "phpunit --testdox"
     },
-    "minimum-stable": "dev",
-    "require-dev": {
-        "phpunit/phpunit": "^11.3"
-    }
+    "extra": {
+        "compatibilidade-php": "PROVISÓRIO: \"php\": \"^8.0\" só porque o Toovel (apb-patrimonial e lynks) ainda roda em PHP 8.0. Quando todos os sistemas estiverem em PHP >= 8.2, subir para \"^8.2\", remover esta chave e revisar os trechos 'PROVISÓRIO (PHP 8.0)' em src/Methods.php."
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
 }

@@ -1,16 +1,23 @@
-git
-----------
-git add .
-git commit -m "Atualização para versão 3.0.0 com suporte a PHP 8.3 ou superior"
-git tag 3.0
-git push origin main --tags
+Publicar uma nova versão de andersonhsilva/methods-php8
+======================================================
 
+1) Testes (em PHP 8.0 e na versão mais nova disponível)
+   composer install
+   composer test
 
-github
------------
-Apenas se certificar se o repositorio está tageado com o comando anterior, clicar no link Tags ao lado de Branches, feita para atualização dos arquivos na biblioteca.
-    
-packagist
------------
-Acesse o -> https://packagist.org/
-Encontre o pacote "andersonhsilva/metodos-php" e clique no link do mesmo, em seguida aperta o botão verde "Update" para atualizar a versão do repositório packagist com o github, apenas isso.
+2) CHANGELOG.md
+   Descreva a versão nova no topo.
+
+3) git (a versão vem da TAG — não existe mais o campo "version" no composer.json)
+   git add .
+   git commit -m "Versão X.Y.Z: <resumo>"
+   git tag X.Y.Z
+   git push origin main --tags
+
+4) Packagist
+   O pacote se atualiza sozinho pelo webhook do GitHub. Se a versão nova não aparecer em
+   alguns minutos em https://packagist.org/packages/andersonhsilva/methods-php8,
+   clique em "Update" na página do pacote.
+
+5) Projetos que usam o pacote
+   composer update andersonhsilva/methods-php8
