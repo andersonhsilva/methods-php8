@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.4.0 — 30/11/2026
+
+### Camada de compatibilidade (PROVISÓRIA) com o pacote antigo `metodos-php`
+- Nova pasta `compat/` com a classe **`Andersonhsilva\MetodosPhp\Metodos`**: **cópia fiel** da
+  versão 2.16 do `andersonhsilva/metodos-php` (49 métodos em português — `double_base`,
+  `exibir_double`, `mascara_data`, `somente_numero`, `validar_cpf`…), sem nenhuma mudança de
+  código, para que os sistemas que chamam `Metodos::` (Toovel, ShotHub, ConectaClinic) troquem de
+  pacote sem mudar uma linha e com o mesmo resultado de antes (inclusive os defeitos antigos).
+- A classe está marcada `@deprecated`; o cabeçalho de `compat/Metodos.php` traz a tabela
+  método antigo → método novo, para a migração de cada sistema.
+- Autoload: `"Andersonhsilva\\MetodosPhp\\": "compat/"`. Remover junto com a pasta quando nenhum
+  sistema usar mais `Metodos::` (ver `extra.compatibilidade-metodos` no `composer.json`).
+- Testes: 44 testes (190 verificações) em PHP 8.0 e 8.3, incluindo `MetodosCompatTest`.
+
 ## 3.3.0 — 30/11/2026
 
 Versão de revisão de segurança e correções. Passa a ser o **único pacote** de métodos

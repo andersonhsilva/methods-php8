@@ -7,7 +7,8 @@
     "homepage": "https://github.com/andersonhsilva/methods-php8",
     "autoload": {
         "psr-4": {
-            "Andersonhsilva\\MethodsPhp\\": "src/"
+            "Andersonhsilva\\MethodsPhp\\": "src/",
+            "Andersonhsilva\\MetodosPhp\\": "compat/"
         }
     },
     "require": {
@@ -31,6 +32,7 @@
         "test": "phpunit --testdox"
     },
     "extra": {
+        "compatibilidade-metodos": "PROVISÓRIO: compat/Metodos.php (classe Andersonhsilva\\MetodosPhp\\Metodos) é cópia fiel do pacote antigo andersonhsilva/metodos-php 2.16, para os sistemas que ainda chamam Metodos:: funcionarem sem mudar código. Remover compat/ e a entrada do autoload quando nenhum sistema usar mais Metodos::.",
         "compatibilidade-php": "PROVISÓRIO: \"php\": \"^8.0\" só porque o Toovel (apb-patrimonial e lynks) ainda roda em PHP 8.0. Quando todos os sistemas estiverem em PHP >= 8.2, subir para \"^8.2\", remover esta chave e revisar os trechos 'PROVISÓRIO (PHP 8.0)' em src/Methods.php."
     },
     "minimum-stability": "stable",

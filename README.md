@@ -5,8 +5,11 @@ máscaras, datas, validação de CPF/CNPJ (inclusive o **CNPJ alfanumérico**) e
 miniaturas de imagem e valores por extenso.
 
 > **Substitui o pacote antigo `andersonhsilva/metodos-php`**, que está descontinuado.
-> A classe e o namespace são os mesmos (`Andersonhsilva\MethodsPhp\Methods`), então trocar
-> de pacote não exige mudar o código que já chama `Methods::...`.
+> - Quem usava a classe antiga em português (`Andersonhsilva\MetodosPhp\Metodos`, chamada
+>   como `Metodos::double_base(...)`) continua funcionando **sem mudar código**: o pacote traz
+>   uma **camada de compatibilidade provisória** em `compat/Metodos.php`, cópia fiel da 2.16.
+> - O caminho recomendado é migrar para a classe nova `Andersonhsilva\MethodsPhp\Methods`.
+>   A tabela método antigo → método novo está no cabeçalho de `compat/Metodos.php`.
 
 ## Compatibilidade
 
@@ -29,11 +32,12 @@ alternativa sem ela) e `gd` (obrigatória só para `image_thumbnail`).
 composer require andersonhsilva/methods-php8
 ```
 
-Migrando do pacote antigo:
+Migrando do pacote antigo (o alias `'Metodos' => Andersonhsilva\MetodosPhp\Metodos::class` no
+`config/app.php` pode ficar como está):
 
 ```bash
 composer remove andersonhsilva/metodos-php
-composer require andersonhsilva/methods-php8:^3.3
+composer require andersonhsilva/methods-php8:^3.4
 ```
 
 Uso direto:
